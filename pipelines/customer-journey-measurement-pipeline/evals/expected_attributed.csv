@@ -1,0 +1,5 @@
+transaction_id,touchpoint_id,campaign_id,credited_amount,model,day
+x2,t5,January Newsletter,60,last_touch,2026-01-04
+x3,,,45,last_touch,2026-01-08
+x1,t4,Upgrade Prompt,120,last_touch,2026-01-10
+x4,,,90,last_touch,2026-01-10

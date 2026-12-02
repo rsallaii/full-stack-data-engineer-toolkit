@@ -1,0 +1,5 @@
+transaction_id,identity_key,amount,currency,event_ts
+x1,p1,120,USD,2026-01-10T12:00:00Z
+x2,p2,60,USD,2026-01-04T12:00:00Z
+x3,p3,45,USD,2026-01-08T12:00:00Z
+x4,p4,90,USD,2026-01-10T13:00:00Z
