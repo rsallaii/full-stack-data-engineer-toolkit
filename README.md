@@ -16,12 +16,12 @@ The designs come from production work across specific industries, but they are g
 
 ## Pipelines
 
-Each pipeline is a complete, real world flow. Its folder holds the design (README), the story behind it (post), its stages in spec form (spec) and its evals: sample inputs with the expected outputs. Status shows maturity: draft, reviewed, or production verified, and production verified is earned by passing evals on that system, never claimed without them.
+Each pipeline is a complete, real world flow. Its folder holds the design (README), the story behind it (post), its stages in spec form (spec) and its evals: sample inputs with the expected outputs. Status shows maturity: planned (not yet written), draft, reviewed, or production verified, and production verified is earned by passing evals on that system, never claimed without them.
 
 | Pipeline | What it does | Status |
 |---|---|---|
-| Email metrics | Raw events to a denormalized table to a metrics table | Planned, first build |
-| Revenue attribution | Touchpoints connected to revenue, reconciled with finance | Planned |
+| Email metrics | Raw events to a denormalized table to a metrics table | Draft, first build |
+| Customer Journey Measurement | Touchpoints connected to revenue, reconciled with finance | Draft |
 | Event unification | Email, in game and web events joined into one journey | Planned |
 | Audience | Audiences defined once and activated across channels | Planned |
 | Experimentation | Tests, holdouts and readouts built into the platform | Planned |
