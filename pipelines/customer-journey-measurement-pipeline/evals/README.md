@@ -9,8 +9,8 @@ the stage checks the implement-spec skill runs as it builds.
 
 | File | What it is |
 |---|---|
-| `touchpoints.csv` | Fixture input: 7 rows (one deliberate duplicate, one email open) across email, organic web and in-app |
-| `revenue_events.csv` | Fixture input: 4 purchases totalling 315 USD |
+| `touchpoints.csv` | Fixture input: 9 rows (one deliberate duplicate, one email open, two window boundary cases) across email, organic web and in-app |
+| `revenue_events.csv` | Fixture input: 6 purchases totalling 420 USD |
 | `expected_journeys.csv` | The user journeys the fixture must produce: touchpoint ids in time order per purchase (empty for none) |
 | `expected_attributed.csv` | The attributed rows the fixture must produce |
 | `expected_totals.csv` | The campaign totals the fixture must produce; unattributed is its own campaign value |
@@ -25,8 +25,9 @@ the stage checks the implement-spec skill runs as it builds.
 | 3 | Journeys: rows match `expected_journeys.csv` exactly (one row per purchase, touchpoints in time order, empty when none) | Build user journeys |
 | 4 | Attribution: rows match `expected_attributed.csv` exactly (last touch read from the journeys) | Attribute |
 | 5 | Totals: rows match `expected_totals.csv` exactly | Campaign totals |
-| 6 | Reconciliation: credited plus unattributed equals the fixture's total purchase revenue, 315 | Whole pipeline |
+| 6 | Reconciliation: credited plus unattributed equals the fixture's total purchase revenue, 420 | Whole pipeline |
 | 7 | Rerun safety: a second run produces identical outputs | Whole pipeline |
+| 8 | Window boundary: a touchpoint exactly 3 days before its purchase is in the journey; one 3 days and an hour before is outside it | Build user journeys |
 
 An implementation on a target system passes these evals when,
 given the same fixtures, its attributed table and campaign

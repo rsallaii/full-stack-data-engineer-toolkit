@@ -90,4 +90,9 @@ and expected campaign totals out.
   one whose only touchpoint is outside the window. Expected:
   both fully unattributed.
 - Eval 5, totals reconcile: credited plus unattributed in the
-  totals equals the fixture's total purchase revenue, 315.
+  totals equals the fixture's total purchase revenue, 420.
+- Eval 6, window boundary: one touchpoint exactly 3 days
+  before its purchase, and one 3 days and an hour before.
+  Expected: the first is in the journey and credited, the
+  second is outside the window and its purchase is
+  unattributed.

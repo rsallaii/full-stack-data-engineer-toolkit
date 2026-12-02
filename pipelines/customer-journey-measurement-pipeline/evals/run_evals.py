@@ -100,10 +100,10 @@ def main():
     revenue = load("revenue_events.csv")
     deduped, eligible, journeys, attributed, totals = run_pipeline(touchpoints, revenue)
 
-    check("dedupe: repeated touchpoint counted once", len(deduped) == 6,
+    check("dedupe: repeated touchpoint counted once", len(deduped) == 8,
           f"{len(deduped)} unique touchpoints of {len(touchpoints)} rows")
     check("eligibility: email open recorded, never eligible",
-          len(eligible) == 5 and all(t["touchpoint_id"] != "t1" for t in eligible),
+          len(eligible) == 7 and all(t["touchpoint_id"] != "t1" for t in eligible),
           f"{len(eligible)} eligible touchpoints")
 
     exp_journeys = load("expected_journeys.csv")
@@ -111,6 +111,11 @@ def main():
     check("journeys: rows match the golden file", got_journeys == exp_journeys,
           "one row per purchase, touchpoints in time order" if got_journeys == exp_journeys
           else f"got {got_journeys}")
+
+    by_id = {j["transaction_id"]: j["touchpoints"] for j in got_journeys}
+    check("window boundary: exactly 3 days in, 3 days plus an hour out",
+          by_id.get("x5") == "t7" and by_id.get("x6") == "",
+          "x5 keeps its boundary touchpoint, x6 is unattributed")
 
     exp_attr = load("expected_attributed.csv")
     got_attr = [{k: str(v) for k, v in a.items()} for a in attributed]
@@ -126,7 +131,7 @@ def main():
     total_in = sum(int(r["amount"]) for r in revenue)
     total_out = sum(int(t["credited_amount"]) for t in totals)
     check("reconciliation: credited plus unattributed equals 100%",
-          total_in == total_out == 315, f"{total_out} of {total_in}")
+          total_in == total_out, f"{total_out} of {total_in}")
 
     _, _, _, attributed2, totals2 = run_pipeline(touchpoints, revenue)
     check("rerun safety: second run identical",

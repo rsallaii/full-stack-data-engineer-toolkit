@@ -479,11 +479,14 @@ cd terraform && terraform destroy -var="bucket_name=email-metrics-example-<your-
 The simulator and the batch simulator run, and their outputs
 are the check numbers quoted above. The golden evals in the
 pipeline's `evals/` folder pass against the same logic. The
-Terraform and the Athena SQL in this walkthrough are written
-and reviewed but have **not yet been applied in a real AWS
-account**; running Parts 1 to 5 end to end in one is the
-remaining step before this example can be called production
-verified. One known gap carried from the spec: bounces and
+Terraform passes `terraform fmt -check` and
+`terraform validate` against the AWS provider (checked
+2 Dec 2026, Terraform 1.9.8, AWS provider 5.100.0). The
+Terraform and the Athena SQL in this walkthrough have **not
+yet been applied in a real AWS account**; running Parts 1 to
+5 end to end in one is the remaining step before this example
+can be called production verified. One known gap carried
+from the spec: bounces and
 unsubscribes are counted on the day the event occurred, not
 the campaign's send day, because the events carry no send
 level key.

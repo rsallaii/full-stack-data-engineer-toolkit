@@ -590,11 +590,12 @@ cd terraform && terraform destroy -var="bucket_name=cjm-example-<your-suffix>"
 
 The simulator and the batch simulator run, and their outputs
 are the check numbers quoted above. The golden evals in the
-pipeline's `evals/` folder pass against the same logic. The
-Terraform and the Athena SQL in this walkthrough are written
-and reviewed but have **not yet been applied in a real AWS
-account**; running Parts 1 to 5 end to end in one is the
-remaining step before this example can be called production
-verified. One known gap carried from the evals: no fixture
-sits exactly on the 3 day window boundary, which Step 4's
-query defines as eligible.
+pipeline's `evals/` folder pass against the same logic,
+including the window boundary case added on 2 Dec 2026. The
+Terraform passes `terraform fmt -check` and
+`terraform validate` against the AWS provider (checked
+2 Dec 2026, Terraform 1.9.8, AWS provider 5.100.0). The
+Terraform and the Athena SQL have **not yet been applied in
+a real AWS account**; running Parts 1 to 5 end to end in one
+is the remaining step before this example can be called
+production verified.
