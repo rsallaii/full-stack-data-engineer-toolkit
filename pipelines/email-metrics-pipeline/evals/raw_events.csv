@@ -1,0 +1,13 @@
+event_id,event_type,campaign_id,recipient_id,event_ts
+e01,sent,C1,r1,2026-01-05T09:00:00Z
+e02,sent,C1,r2,2026-01-05T09:00:30Z
+e03,sent,C1,r3,2026-01-05T09:01:00Z
+e04,open,C1,r1,2026-01-05T09:05:00Z
+e05,open,C1,r1,2026-01-05T09:06:00Z
+e06,click,C1,r1,2026-01-05T09:07:00Z
+e07,open,C1,r2,2026-01-05T09:10:00Z
+e08,sent,C2,r1,2026-01-05T09:30:00Z
+e09,sent,C2,r4,2026-01-05T09:30:30Z
+e10,open,C2,r4,2026-01-05T09:40:00Z
+e10,open,C2,r4,2026-01-05T09:40:00Z
+e11,bounce,C1,r3,2026-01-05T09:02:00Z
